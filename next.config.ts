@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["firebase-admin"],
+  // firebase-admin puxa jwks-rsa, que faz require() do jose. Os três precisam
+  // ir direto pro Node, senão o bundle da Vercel quebra com ERR_REQUIRE_ESM.
+  serverExternalPackages: ["firebase-admin", "jose", "jwks-rsa"],
   async headers() {
     return [
       {

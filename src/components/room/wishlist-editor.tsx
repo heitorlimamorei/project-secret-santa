@@ -81,7 +81,8 @@ export function WishlistEditor({
       <div>
         <h2 className="font-heading text-2xl">Sua lista</h2>
         <p className="text-sm text-muted-foreground">
-          Quem te tirou vê isso. O primeiro da lista é o que você mais quer.
+          Quem te tirou vê isso. O primeiro da lista é o que você mais quer. Link e foto são
+          opcionais.
         </p>
       </div>
 
@@ -95,18 +96,19 @@ export function WishlistEditor({
             onChange={(event) => setDescription(event.target.value)}
           />
         </Field>
-        <Field label="Link" htmlFor="wish-link">
+        <Field label="Link" htmlFor="wish-link" optional>
           <Input
             id="wish-link"
             className="h-12 text-base"
-            type="url"
+            type="text"
             inputMode="url"
+            autoComplete="off"
             placeholder="https://"
             value={link}
             onChange={(event) => setLink(event.target.value)}
           />
         </Field>
-        <Field label="Foto" htmlFor="wish-photo">
+        <Field label="Foto" htmlFor="wish-photo" optional>
           <Input
             key={formKey}
             id="wish-photo"
@@ -194,15 +196,20 @@ export function WishlistEditor({
 function Field({
   label,
   htmlFor,
+  optional = false,
   children,
 }: {
   label: string;
   htmlFor: string;
+  optional?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={htmlFor}>{label}</Label>
+      <Label htmlFor={htmlFor}>
+        {label}
+        {optional ? <span className="font-normal text-muted-foreground"> opcional</span> : null}
+      </Label>
       {children}
     </div>
   );
